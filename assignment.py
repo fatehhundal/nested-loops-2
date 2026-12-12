@@ -12,7 +12,7 @@ for i in range(1, total_customers + 1):
     total_items = int(input("How many items do they have? "))
 
     for j in range(1, total_items + 1):
-        print("Item", j)
+        print("\nItem", j)
         item_name = input("What is the item? ")
 
         if item_name == "":
@@ -39,28 +39,33 @@ for i in range(1, total_customers + 1):
             "subtotal": item_subtotal
         })
 
-        customers.append({
-            "name": name,
-            "items": items,
-            "total": customer_total
-        })
+    customers.append({
+        "name": name,
+        "items": items,
+        "total": customer_total
+    })
 
 print("==========================")
 print("      BILLING REPORT")
-print("==========================")
+print("==========================\n")
 
 grand_total = 0
 
 for customer in customers:
     print("\nCustomer", customer["name" ])
+    print("--------------------------")
 
     for item in customer["items"]:
         print("Item:", item["name"])
-        print("Price:", item["price"])
+        print("Price:", end=" $")
+        print(item["price"])
         print("Quantity:", item ["quantity"])
-        print("Subtotal:", item["subtotal"])
+        print("Subtotal:", end=" $")
+        print(item["subtotal"])
         print("Customer total:", end=" $")
         print(customer["total"])
-        print("\n")
+        print()
 
-        grand_total += customer_total
+        grand_total += customer["total"]
+
+    print("----------------------")
